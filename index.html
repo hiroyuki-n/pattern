@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>背景パターン CSS ジェネレーター</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="generator">
+    <div class="panel">
+      <div id="optionsGrid" class="pattern-options active">
+        <label>背景色</label>
+        <input type="color" id="grid_bg" value="#f2f2f2">
+        <label>線の色</label>
+        <input type="color" id="grid_line" value="#888888">
+        <label>線の太さ (px)</label>
+        <div class="range-wrap">
+          <input type="range" id="grid_lineWidth" min="1" max="50" value="20">
+          <span class="range-value" data-for="grid_lineWidth">20</span>
+        </div>
+        <label>セルサイズ (px)</label>
+        <div class="range-wrap">
+          <input type="range" id="grid_cellSize" min="10" max="80" value="40">
+          <span class="range-value" data-for="grid_cellSize">40</span>
+        </div>
+        <label>オフセット (px)</label>
+        <div class="range-wrap">
+          <input type="range" id="grid_offset" min="0" max="40" value="10">
+          <span class="range-value" data-for="grid_offset">10</span>
+        </div>
+      </div>
+
+      <div id="optionsDots" class="pattern-options">
+        <label>背景色</label>
+        <input type="color" id="dots_bg" value="#f2f2f2">
+        <label>ドットの色</label>
+        <input type="color" id="dots_color" value="#888888">
+        <label>ドットの半径 (px)</label>
+        <div class="range-wrap">
+          <input type="range" id="dots_radius" min="0.5" max="10" step="0.5" value="1.5">
+          <span class="range-value" data-for="dots_radius">1.5</span>
+        </div>
+        <label>間隔 (px)</label>
+        <div class="range-wrap">
+          <input type="range" id="dots_spacing" min="8" max="60" value="24">
+          <span class="range-value" data-for="dots_spacing">24</span>
+        </div>
+      </div>
+
+      <div id="optionsStripes" class="pattern-options">
+        <label>背景色</label>
+        <input type="color" id="stripes_bg" value="#f2f2f2">
+        <label>ストライプの色</label>
+        <input type="color" id="stripes_color" value="#999999">
+        <label>角度 (deg)</label>
+        <div class="range-wrap">
+          <input type="range" id="stripes_angle" min="-180" max="180" value="-45">
+          <span class="range-value" data-for="stripes_angle">-45</span>
+        </div>
+        <label>ストライプ幅 (px)</label>
+        <div class="range-wrap">
+          <input type="range" id="stripes_width" min="2" max="40" value="12">
+          <span class="range-value" data-for="stripes_width">12</span>
+        </div>
+        <label>繰り返し間隔 (px)</label>
+        <div class="range-wrap">
+          <input type="range" id="stripes_repeat" min="4" max="80" value="24">
+          <span class="range-value" data-for="stripes_repeat">24</span>
+        </div>
+      </div>
+
+      <div id="optionsChecker" class="pattern-options">
+        <label>背景色</label>
+        <input type="color" id="checker_bg" value="#e5e5e5">
+        <label>マスの色</label>
+        <input type="color" id="checker_color" value="#888888">
+        <label>マスサイズ (px)</label>
+        <div class="range-wrap">
+          <input type="range" id="checker_size" min="8" max="64" value="32">
+          <span class="range-value" data-for="checker_size">32</span>
+        </div>
+      </div>
+
+      <div id="optionsCross" class="pattern-options">
+        <label>背景色</label>
+        <input type="color" id="cross_bg" value="#f2f2f2">
+        <label>線の色</label>
+        <input type="color" id="cross_line" value="#999999">
+        <label>線の太さ (px)</label>
+        <div class="range-wrap">
+          <input type="range" id="cross_lineWidth" min="1" max="4" step="0.5" value="1">
+          <span class="range-value" data-for="cross_lineWidth">1</span>
+        </div>
+        <label>間隔 (px)</label>
+        <div class="range-wrap">
+          <input type="range" id="cross_spacing" min="8" max="60" value="20">
+          <span class="range-value" data-for="cross_spacing">20</span>
+        </div>
+      </div>
+
+      <div id="optionsBrick" class="pattern-options">
+        <label>レンガの色</label>
+        <input type="color" id="brick_bg" value="#7d7d7d">
+        <label>目地の色</label>
+        <input type="color" id="brick_mortar" value="#5c5c5c">
+        <label>レンガ幅 (px)</label>
+        <div class="range-wrap">
+          <input type="range" id="brick_width" min="40" max="120" value="60">
+          <span class="range-value" data-for="brick_width">60</span>
+        </div>
+        <label>レンガ高さ (px)</label>
+        <div class="range-wrap">
+          <input type="range" id="brick_height" min="16" max="48" value="24">
+          <span class="range-value" data-for="brick_height">24</span>
+        </div>
+        <label>目地の太さ (px)</label>
+        <div class="range-wrap">
+          <input type="range" id="brick_mortarW" min="1" max="8" value="2">
+          <span class="range-value" data-for="brick_mortarW">2</span>
+        </div>
+      </div>
+
+      <div id="optionsPlaid" class="pattern-options">
+        <label>背景色</label>
+        <input type="color" id="plaid_bg" value="#f2f2f2">
+        <label>縦ストライプの色</label>
+        <input type="color" id="plaid_vertical" value="#888888">
+        <label>横ストライプの色</label>
+        <input type="color" id="plaid_horizontal" value="#888888">
+        <label>縦の間隔 (px)</label>
+        <div class="range-wrap">
+          <input type="range" id="plaid_vSpacing" min="8" max="60" value="24">
+          <span class="range-value" data-for="plaid_vSpacing">24</span>
+        </div>
+        <label>横の間隔 (px)</label>
+        <div class="range-wrap">
+          <input type="range" id="plaid_hSpacing" min="8" max="60" value="24">
+          <span class="range-value" data-for="plaid_hSpacing">24</span>
+        </div>
+        <label>ストライプ幅 (px)</label>
+        <div class="range-wrap">
+          <input type="range" id="plaid_stripeW" min="1" max="12" value="4">
+          <span class="range-value" data-for="plaid_stripeW">4</span>
+        </div>
+      </div>
+
+      <div id="optionsRings" class="pattern-options">
+        <label>背景色</label>
+        <input type="color" id="rings_bg" value="#f2f2f2">
+        <label>円の色</label>
+        <input type="color" id="rings_color" value="#999999">
+        <label>円の間隔 (px)</label>
+        <div class="range-wrap">
+          <input type="range" id="rings_spacing" min="16" max="80" value="40">
+          <span class="range-value" data-for="rings_spacing">40</span>
+        </div>
+        <label>線の太さ (px)</label>
+        <div class="range-wrap">
+          <input type="range" id="rings_width" min="1" max="8" value="2">
+          <span class="range-value" data-for="rings_width">2</span>
+        </div>
+      </div>
+
+      <div id="optionsTriangles" class="pattern-options">
+        <label>背景色</label>
+        <input type="color" id="triangles_bg" value="#f2f2f2">
+        <label>三角の色</label>
+        <input type="color" id="triangles_color" value="#888888">
+        <label>サイズ (px)</label>
+        <div class="range-wrap">
+          <input type="range" id="triangles_size" min="12" max="60" value="24">
+          <span class="range-value" data-for="triangles_size">24</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel panel-preview">
+      <div class="pattern-buttons-wrap">
+        <div class="pattern-buttons">
+          <button type="button" class="pattern-btn pattern-preview-grid active" data-pattern="grid" title="グリッド線"></button>
+          <button type="button" class="pattern-btn pattern-preview-dots" data-pattern="dots" title="ドット"></button>
+          <button type="button" class="pattern-btn pattern-preview-stripes" data-pattern="stripes" title="斜めストライプ"></button>
+          <button type="button" class="pattern-btn pattern-preview-checker" data-pattern="checker" title="チェッカー"></button>
+          <button type="button" class="pattern-btn pattern-preview-cross" data-pattern="cross" title="十字グリッド"></button>
+          <button type="button" class="pattern-btn pattern-preview-brick" data-pattern="brick" title="レンガ"></button>
+          <button type="button" class="pattern-btn pattern-preview-plaid" data-pattern="plaid" title="プレイド"></button>
+          <button type="button" class="pattern-btn pattern-preview-rings" data-pattern="rings" title="同心円"></button>
+          <button type="button" class="pattern-btn pattern-preview-triangles" data-pattern="triangles" title="三角"></button>
+        </div>
+      </div>
+      <div class="preview-wrap">
+        <div id="preview"></div>
+      </div>
+      <button type="button" class="btn-show-css" id="btnShowCss">生成された CSS を表示</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="cssModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>生成された CSS</h2>
+        <button type="button" class="modal-close" id="btnCloseModal" aria-label="閉じる">&times;</button>
+      </div>
+      <div class="modal-body">
+        <textarea id="output" readonly></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-copy" id="btnCopy">コピー</button>
+        <button type="button" class="btn-close" id="btnCloseModal2">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
